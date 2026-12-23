@@ -34,6 +34,10 @@ Eğitim alanlar için grafik programı. Herkes kendi ücretsiz Render hesabına 
 - **iPhone:** Safari'de Paylaş, sonra Ana Ekrana Ekle.
 - **Android:** Chrome menüsünde Ana ekrana ekle.
 
+## Güncelleme
+
+Yeni sürüm çıktığında Render'da **teknik-analiz** sayfasını aç, sağ üstteki **Manual Deploy** düğmesine, sonra **Deploy latest commit** seçeneğine bas. Listelerin, çizimlerin ve kodun silinmez.
+
 ## Bilmen gerekenler
 
 - Ücretsiz Render bir süre kullanılmayınca uyur. İlk açılış bir dakika kadar sürebilir.
