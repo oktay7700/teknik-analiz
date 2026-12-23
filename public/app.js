@@ -518,7 +518,7 @@ $('bFit').onclick=()=>bars.length&&fit();
 $('bLog').ariaPressed=String(log);$('bLog').onclick=()=>{log=!log;V.y=null;store.set('log',log);$('bLog').ariaPressed=String(log);draw()};
 document.documentElement.dataset.theme=store.get('theme','klasik');
 /* masaüstüne kurma: tarayıcı izin verdiğinde düğme görünür */
-if(!PANE){let ku=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ku=e;$('bKur').hidden=false});addEventListener('appinstalled',()=>{ku=null;$('bKur').hidden=true;toast('Masaüstüne kuruldu.')});$('bKur').onclick=async()=>{if(!ku)return;const e=ku;ku=null;$('bKur').hidden=true;await e.prompt()}}
+if(!PANE){let ku=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ku=e;$('bKur').hidden=false});addEventListener('appinstalled',()=>{ku=null;$('bKur').hidden=true;toast('Kuruldu.')});$('bKur').onclick=async()=>{if(!ku)return;const e=ku;ku=null;$('bKur').hidden=true;await e.prompt()}}
 /* yeni sürüm denetimi: açılışta, pencereye dönünce ve 5 dakikada bir */
 if(!PANE){const b=document.querySelector('meta[name=surum]').content;let son=0,gec='';const bak=async()=>{if(document.hidden||Date.now()-son<6e4)return;son=Date.now();try{const s=(await getJ1('/saglik')).s;if(s&&s!==b&&s!==gec){$('yeniS').hidden=false;$('ysK').onclick=()=>{gec=s;$('yeniS').hidden=true}}}catch{son=Date.now()-5e4}};$('ysG').onclick=()=>{navigator.serviceWorker?.controller?.postMessage('hepsini-yenile');setTimeout(()=>location.reload(),300)};setTimeout(bak,3000);setInterval(bak,3e5);setTimeout(bak,75e3);addEventListener('focus',bak)}
 $('bYen').onclick=()=>location.reload();$('bYen').hidden=PANE||!matchMedia('(display-mode: standalone)').matches;
@@ -543,7 +543,15 @@ $('alS').onchange=alFill;
 $('alf').onsubmit=e=>{e.preventDefault();let v=$('alP').value.trim().replace(/\s/g,'');v=+(v.includes(',')||/^[1-9]\d{0,2}(\.\d{3})+$/.test(v)?v.replace(/\./g,'').replace(',','.'):v);const s=$('alS').value,q=quotes[s],m=t=>$('alM').textContent=t;if(!(v>0)){m('Geçerli bir fiyat yaz. Örnek: 3650,50');return}if(!q){m('Bu varlığın fiyatı henüz gelmedi, birazdan tekrar dene.');return}if(v===q.p){m('Bu zaten şu anki fiyat. Farklı bir seviye yaz.');return}alarms.push({s,p:v,up:v>q.p});m(`Kuruldu: ${nice(s)} ${fmt(v)} seviyesine ${v>q.p?'yükselince':'düşünce'} haber vereceğim.`);try{au??=new AudioContext;if(Notification.permission==='default')Notification.requestPermission()}catch{}saveAl()};
 /* çoklu ekran: her grafik aynı sayfanın ?p=N hâlidir */
 const frames1=()=>[...$('grid').children].forEach((f,i)=>f.classList.toggle('on',i===act1-1));
-function layout(n){const was=multi;multi=!PANE&&n>1&&innerWidth>820;document.body.classList.toggle('multi',multi);const g=$('grid');g.hidden=!multi;if(!multi){g.replaceChildren();if(was)load();return}act1=1;gen++;bars=[];g.style.gridTemplateRows=n>2?'1fr 1fr':'1fr';g.replaceChildren(...Array.from({length:n},(_,i)=>{const f=document.createElement('iframe');f.title=(i+1)+'. grafik';f.src=location.pathname+'?p='+(i+1);return f}));frames1()}
+/* telefon: düğmeler Menü'de, liste kendi penceresinde açılır */
+const TEL=matchMedia('(max-width:820px),(max-height:500px)');
+const telAc=(k,v)=>{const b=document.body;for(const[c,id]of[['men','bMen'],['lis','bLis']]){const o=c===k&&v;b.classList.toggle(c,o);$(id).ariaExpanded=String(o)}b.style.setProperty('--ust',document.querySelector('header').offsetHeight+'px')};
+const telKur=()=>{if(PANE)return;const t=TEL.matches,e=document.querySelector('.end'),d=$('div');document.body.classList.toggle('tel',t);telAc();if(t)e.prepend(d,$('bAdd'));else $('chg').after(d,$('bAdd'));$('bKur').textContent=t?'Telefona kur':'Masaüstüne kur';if(t)document.querySelector('#tfs [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'})};
+$('bMen').onclick=()=>telAc('men',!document.body.classList.contains('men'));$('bLis').onclick=()=>telAc('lis',!document.body.classList.contains('lis'));
+document.querySelector('.end').addEventListener('click',e=>{if(e.target.closest('button'))telAc()});document.querySelector('.end').addEventListener('change',()=>telAc());
+document.querySelector('aside').addEventListener('click',e=>{if(TEL.matches&&e.target.closest('.pick'))telAc()});
+document.querySelector('main').addEventListener('pointerdown',()=>{if(TEL.matches)telAc()},true);TEL.addEventListener('change',telKur);
+function layout(n){const was=multi;multi=!PANE&&n>1&&innerWidth>820&&!TEL.matches;document.body.classList.toggle('multi',multi);const g=$('grid');g.hidden=!multi;if(!multi){g.replaceChildren();if(was)load();return}act1=1;gen++;bars=[];g.style.gridTemplateRows=n>2?'1fr 1fr':'1fr';g.replaceChildren(...Array.from({length:n},(_,i)=>{const f=document.createElement('iframe');f.title=(i+1)+'. grafik';f.src=location.pathname+'?p='+(i+1);return f}));frames1()}
 $('lay').onchange=e=>{store.set('lay',+e.target.value);layout(+e.target.value);if(multi!==(+e.target.value>1))toast('Çoklu ekran için pencereyi genişlet.')};
 if(PANE){document.body.classList.add('pane');addEventListener('pointerdown',()=>parent.TA?.sync(PANE),true)}
 addEventListener('storage',e=>{if(e.key==='ta.theme')document.documentElement.dataset.theme=store.get('theme','klasik');else if(e.key==='ta.d.'+S&&!acik&&!drag&&!draft){draws=store.get('d.'+S,[]);undo=[];redo=[];sel=-1;bar()}else if(e.key==='ta.bar');else if(e.key==='ta.al')alarms=store.get('al',[]);else if(e.key==='ta.watch'){watch=store.get('watch',watch);divs();list()}else return;draw()});
@@ -618,5 +626,5 @@ addEventListener('dragover',e=>{if(dosyali(e)&&e.target.type!=='file'){e.prevent
 const birakti=async f=>{if(!f)return;if(!$('gdlg').open)$('bGrf').click();await grOku(f)};
 addEventListener('drop',e=>{if(!dosyali(e)||e.target.type==='file')return;e.preventDefault();const f=e.dataTransfer.files[0];PANE?parent.TA?.birakti(f):birakti(f)});
 grSay();
-$('lay').value=PANE?1:store.get('lay',1);layout(PANE?1:store.get('lay',1));tfb();divs();list();impLoad().then(load).then(async()=>{bar();setTimeout(poll,3000);if(vAcilis?.kayit&&!acik&&S===vAcilis.s){const q=(await grHep()).find(q=>q.id===vAcilis.kayit);if(q)ac(q)}});ticks();
+telKur();$('lay').value=PANE?1:store.get('lay',1);layout(PANE?1:store.get('lay',1));tfb();divs();list();impLoad().then(load).then(async()=>{bar();setTimeout(poll,3000);if(vAcilis?.kayit&&!acik&&S===vAcilis.s){const q=(await grHep()).find(q=>q.id===vAcilis.kayit);if(q)ac(q)}});ticks();
 }
