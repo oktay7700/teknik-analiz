@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="klasik">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oktay Teknik Analiz</title>
+<link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials"><meta name="surum" content="__SURUM__"><meta name="theme-color" content="#0a2838">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<script src="/kod.js"></script>
+<style>
+.marka{letter-spacing:.06em;font-size:12px;color:var(--dim);white-space:nowrap}.marka b{color:#e0b13a}#kodE{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px}#kodE[hidden]{display:none}#kodF{width:min(400px,100%);display:grid;gap:12px;background:var(--side);border:1px solid var(--line);border-radius:10px;padding:24px}#kodF .marka{font-size:18px;margin:0}#kodF h2{margin:0;font-size:18px}#kodI{font-size:22px;letter-spacing:.1em;text-align:center;min-height:48px}#kodF .go{background:var(--acc);color:#04121f;font-weight:600;min-height:44px}#kodM{margin:0;min-height:20px;color:var(--acc)}.kn{margin:0;font-size:13px;color:var(--dim)}html.kodlu body>:not(#kodE){display:none!important}
+:root{color-scheme:dark;--bg:#0e1514;--side:#141d1b;--line:#26322f;--ink:#e6eeeb;--dim:#8fa19b;--up:#2fbf8f;--down:#f0525f;--acc:#62b8f5;--hit:#1e2b28}
+:root{--bu:var(--up);--bd:var(--down);--cr:var(--dim)}
+:root[data-theme=klasik]{color-scheme:dark;--bg:#000000;--side:#0a2838;--line:#1d3a48;--ink:#ffffff;--dim:#6fd3dc;--acc:#5ab0ff;--hit:#154258;--bu:#ffffff;--bd:#ffdf3d;--cr:#c04fd6}
+:root[data-theme=light]{color-scheme:light;--bg:#ffffff;--side:#f3f6f5;--line:#d9e1de;--ink:#14201d;--dim:#5b6d67;--up:#0a8a62;--down:#cf2f3f;--acc:#0b6fb8;--hit:#e3ebe8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;display:grid;grid-template:auto minmax(0,1fr)/92px minmax(0,1fr) 270px;grid-template-areas:"top top top" "tools chart list";overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;border-radius:6px;cursor:pointer;min-height:36px;padding:0 10px}
+button:hover{background:var(--hit)}
+button[aria-pressed=true]{background:var(--hit);color:var(--acc)}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+header{grid-area:top;display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;padding:6px 12px;background:var(--side);border-bottom:1px solid var(--line)}
+header h1{font-size:18px;font-weight:600;margin:0}
+#px{font-size:18px;font-weight:600}
+#div{width:auto;max-width:170px}
+#tfs{display:flex;overflow-x:auto}
+#tfs button{padding:0 9px}
+.end{margin-left:auto;display:flex;flex-wrap:wrap}
+#tools{grid-area:tools;background:var(--side);border-right:1px solid var(--line);display:grid;grid-template-columns:repeat(2,40px);grid-auto-rows:clamp(19px,calc((100dvh - 126px)/25),34px);gap:1px;justify-content:center;align-content:start;padding:3px;overflow:auto;scrollbar-width:none;--kr:#d23b55;--ys:#1c8f3a;--sr:#a86f00}
+:root:not([data-theme=light]) #tools{--kr:#ff7c8c;--ys:#4be36b;--sr:#ffd24a}
+#tools button{width:auto;height:auto;min-height:0;padding:0;border-radius:3px;display:grid;place-items:center}:root[data-theme=klasik] #tools button:not([aria-pressed=true]):not(:hover){background:#12407a}
+#tools svg{width:22px;height:22px;max-height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#tools .kalin svg{stroke-width:2.8}#tools .kirmizi path{stroke:var(--kr)}#tools .sari path{stroke:var(--sr)}#tools text{fill:var(--ys);stroke:var(--side);stroke-width:3px;paint-order:stroke;font:700 13px sans-serif}
+#tools input{width:100%;height:100%;padding:2px;border:0;background:none;cursor:pointer}
+#tools hr{grid-column:1/-1;width:76px;height:0;align-self:center;justify-self:center;border:0;border-top:1px solid var(--line);margin:0}
+main{grid-area:chart;position:relative;overflow:hidden}
+#yb{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:8px;background:var(--side);border:1px solid var(--acc);border-radius:8px;padding:6px 8px 6px 14px;width:max-content;max-width:calc(100% - 20px)}#yb[hidden]{display:none}#yb button{flex:none}
+#tYer{position:sticky;bottom:0;grid-column:1/-1;font-size:12px;color:var(--dim);z-index:2}:root #tools #tYer{background:var(--side)}
+#tools.duz button[id^=t-]{pointer-events:none;opacity:1;outline:1px dashed var(--dim);outline-offset:-2px}#tools.duz{cursor:grab;user-select:none}#tools.duz .sec{outline:2px solid var(--acc)!important}#tools.duz .hedef{outline:2px solid var(--ys)!important;background:var(--hit)!important}:root #tools.duz #tYer{background:var(--acc);color:#04121f;font-weight:600}
+#yeniS{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:8px;background:var(--side);border:1px solid var(--acc);border-radius:8px;padding:6px 8px 6px 14px;white-space:nowrap}#yeniS[hidden]{display:none}
+#uyan{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);z-index:8;background:var(--side);border:1px solid var(--acc);border-radius:8px;padding:8px 14px;max-width:calc(100% - 24px)}#uyan[hidden]{display:none}
+#izl{position:absolute;inset:0;z-index:6;background:var(--bg);display:flex;flex-direction:column}
+.izu{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}.izu h2{margin:0;font-size:18px}#izF{display:flex;gap:6px;flex:1;min-width:240px;max-width:640px}#izS{color:var(--dim)}#izK{margin-left:auto}
+#izM{padding:0 14px;color:var(--dim)}#izM:not(:empty){padding-block:6px}
+.izg{flex:1;overflow:auto}#izTab{width:100%;border-collapse:collapse;font-size:17px}#izTab th{position:sticky;top:0;background:var(--side);z-index:1;font-weight:500;text-align:right;padding:0;font-size:14px;color:var(--dim)}#izTab th:nth-child(7){text-align:center}#izTab th button{width:100%;text-align:right;font:inherit;color:inherit;border-radius:0;padding:0 12px}#izTab th:first-child button{text-align:left}#izTab th[aria-sort=ascending] button::after{content:' ▲'}#izTab th[aria-sort=descending] button::after{content:' ▼'}#izTab th[aria-sort$=ing] button{color:var(--acc)}
+#izTab td{text-align:right;padding:0 12px;border-bottom:1px solid var(--line);white-space:nowrap;height:52px}#izTab td:first-child{padding:0;max-width:260px}#izTab td:nth-child(2){font-weight:600;font-size:19px}#izTab tr:hover td{background:var(--hit)}#izTab tr.sur{opacity:.45}
+.izk{display:block;width:100%;height:100%;text-align:left;padding:6px 12px;border-radius:0}.izk b{display:block;font-size:17px}.izk small{display:block;color:var(--dim);font-size:13px;overflow:hidden;text-overflow:ellipsis}
+.izb{display:inline-block;position:relative;width:110px;height:4px;border-radius:2px;background:var(--line);vertical-align:middle}.izb i{position:absolute;top:-4px;width:4px;height:12px;margin-left:-2px;border-radius:2px;background:var(--acc)}#izTab .x{color:var(--dim);font-size:18px}
+#izBos{padding:40px 14px;text-align:center}#izBos button{margin:0 4px;border:1px solid var(--line)}.izn{margin:0;padding:6px 14px;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
+@keyframes yu{from{background:color-mix(in srgb,var(--up) 45%,transparent)}}@keyframes yd{from{background:color-mix(in srgb,var(--down) 45%,transparent)}}#izTab .yan-up{animation:yu 1.2s}#izTab .yan-down{animation:yd 1.2s}
+canvas{position:absolute;inset:0;touch-action:none;display:block}
+#msg{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:min(440px,86%);text-align:center;font-size:16px}
+#msg p{margin:0 0 12px}#msg button,dialog .go{background:var(--acc);color:var(--bg);font-weight:600;padding:0 18px;min-height:44px}
+#tip{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);background:var(--side);border:1px solid var(--line);border-radius:6px;padding:6px 12px;pointer-events:none;text-align:center}
+#gzb{position:absolute;top:8px;right:92px;z-index:4;background:var(--acc);color:var(--bg);border:0;border-radius:8px;padding:6px 12px;font-weight:600}#gzb[hidden]{display:none}
+[hidden]{display:none!important}
+#selbar{position:absolute;right:96px;top:10px;display:flex;gap:2px;background:var(--side);border:1px solid var(--line);border-radius:8px;padding:3px;z-index:2}#selbar button{min-height:32px}#sbDel{background:var(--down);color:#fff;font-weight:600}#sbDel:hover{background:var(--down);filter:brightness(1.12)}
+#menu{position:fixed;z-index:8;background:var(--side);border:1px solid var(--line);border-radius:8px;padding:4px;display:grid;min-width:180px;box-shadow:0 6px 20px #0006}#menu button{text-align:left}
+aside{grid-area:list;background:var(--side);border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:auto}
+#wl,#bl{list-style:none;margin:0;padding:0}
+#sek{display:flex;gap:4px;padding:6px 14px;order:-3;flex:none}#sek button{flex:1;min-height:34px;border:1px solid var(--line)}#sek button[aria-selected=true]{background:var(--hit);color:var(--acc);border-color:var(--acc);font-weight:600}
+#blk,#bl{display:none}aside.bist :is(#blk,#bl){display:block}aside.bist :is(#wl,#gram,form.add,#addmsg,.note){display:none}
+#blk{padding:0 14px 6px;position:sticky;top:0;background:var(--side);z-index:1;border-bottom:1px solid var(--line)}#blM{display:block;color:var(--dim);font-size:13px;padding-top:4px}
+#bl .pick>small:nth-child(3){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bl .pick{grid-template-columns:minmax(0,1fr) auto;min-width:0;min-height:54px}#bl .x{font-size:18px}
+:is(#wl,#bl) li{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
+:is(#wl,#bl) li.on{background:var(--hit)}
+:is(#wl,#bl) .pick{flex:1;display:grid;grid-template-columns:1fr auto;text-align:left;padding:9px 4px 9px 14px;border-radius:0}
+:is(#wl,#bl) b{font-weight:600}:is(#wl,#bl) small{color:var(--dim);font-size:13px}
+:is(#wl,#bl) .pick>:nth-child(even){text-align:right}
+:is(#wl,#bl) .x{padding:0 9px;color:var(--dim)}
+.up{color:var(--up)!important}.down{color:var(--down)!important}
+#gram{display:flex;justify-content:space-between;padding:11px 36px 11px 14px;border-bottom:1px solid var(--line)}
+#gramv{white-space:nowrap}#gram small{display:block;color:var(--dim);font-size:13px}
+form.add{display:flex;gap:6px;padding:8px 14px;order:-2;position:sticky;top:0;z-index:1;background:var(--side);border-bottom:1px solid var(--line)}#addmsg{order:-1}#addmsg:not(:empty){padding-block:4px}
+input[type=text],input[type=number],select{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 9px;height:38px;width:100%}
+#addmsg{padding:0 14px;color:var(--dim);font-size:13px}
+aside .note{color:var(--dim);font-size:13px;padding:8px 14px 14px;margin:auto 0 0}
+dialog{background:var(--side);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:18px;width:min(460px,94vw)}
+#idlg p{color:var(--dim);margin:0 0 12px}#idlg .f{display:block;margin-bottom:12px}#idlg .f small{display:block;color:var(--dim);font-size:13px;margin-bottom:4px}#idlg input[type=file]{max-width:100%}#idlg #impM{color:var(--ink);min-height:21px}#impL{list-style:none;padding:0;margin:0 0 12px}#impL label{display:flex;gap:6px;align-items:center;flex:none;font-size:13px}#impL input{width:18px;height:18px;accent-color:var(--acc)}#impL li>span{flex:1}#impL li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:4px 0}
+#lay{width:auto}
+#grid{position:absolute;inset:0;display:grid;gap:3px;background:var(--line);grid-template-columns:1fr 1fr}#grid iframe{border:0;width:100%;height:100%;background:var(--bg)}#grid iframe.on{outline:2px solid var(--acc);outline-offset:-2px;z-index:1}
+body.multi{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 270px;grid-template-areas:"top top" "chart list"}
+body.multi :is(#tools,#c,#msg,#tip,header h1,#px,#chg,#div,#bAdd,#tfs,#bInd,#bLog,#bFit,#bPng,#kbar,#gzb,#bKalem){display:none!important}
+#adlg p{color:var(--dim);margin:10px 0}#adlg #alM{color:var(--ink)}#adlg .f{display:block;margin-bottom:10px}#adlg .f small{display:block;color:var(--dim);font-size:13px;margin-bottom:4px}#alL{list-style:none;padding:0;margin:0}#alL li{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line)}
+#toast{position:fixed;top:104px;left:50%;transform:translateX(-50%);z-index:9;background:var(--acc);color:var(--bg);font-weight:600;border-radius:8px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;max-width:92vw}#toast button:hover{background:#0002}
+dialog::backdrop{background:#0008}
+dialog h2{font-size:18px;margin:0 0 10px}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:8px;align-items:center;padding:5px 0}
+.row .n{display:block}.row .n small{display:block;color:var(--dim);font-size:13px;line-height:1.2;padding-bottom:3px}.row{align-items:end;border-bottom:1px solid var(--line)}.row.sub{grid-template-columns:repeat(4,minmax(0,1fr))}.row.sub+.row.sub{padding-top:0}.row.wide{grid-template-columns:1fr}.row.top{border:0;padding-bottom:0}.row.fields{border:0}.row.mos{grid-template-columns:2fr 1fr 1fr}.row.mos2{grid-template-columns:1fr 1fr}
+.row label{display:flex;gap:8px;align-items:center;min-height:38px}
+.row input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);flex:none}
+@media(max-width:820px){
+#vL li{flex-wrap:wrap}#vL .dg{width:100%;flex-wrap:wrap}
+body:has(#izl:not([hidden])) aside{display:none!important}body:has(#izl:not([hidden])) main{min-height:62vh}
+#izTab :is(th,td):is(:nth-child(4),:nth-child(7),:nth-child(8)){display:none}#izTab td,#izTab th button{padding-inline:7px}#izTab{font-size:15px}
+body{grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr);grid-template-areas:"top" "list" "chart" "tools"}
+aside{border-left:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center}
+#wl{display:flex;flex:none}#wl li{border:0;flex:none}#wl .pick{padding:6px 4px 6px 12px;column-gap:10px;white-space:nowrap}
+#gram{border:0;flex:none;gap:10px;padding:6px 12px;white-space:nowrap}form.add{padding:6px 12px;flex:none;width:210px;border:0;left:0}#addmsg{flex:none;min-height:0}aside .note{display:none}
+#sek{flex-direction:column;padding:4px 8px}aside.bist{flex-direction:column;align-items:stretch;max-height:46vh}aside.bist #sek{flex-direction:row}
+#tools{display:flex;align-items:center;justify-content:flex-start;border-right:0;border-top:1px solid var(--line);padding:4px}#tools button{width:40px;height:40px;flex:none}#tools input{width:34px;height:34px;flex:none}#tools #tYer{width:auto;padding:0 12px;position:static}#tools hr{width:0;height:24px;border:0;border-left:1px solid var(--line);margin:0 4px}}
+body.pane{grid-template:auto minmax(0,1fr)/44px minmax(0,1fr);grid-template-areas:"top top" "tools chart"}
+#kbar{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:4px;background:var(--side);border:1px solid var(--acc);border-radius:8px;padding:4px 4px 4px 14px;max-width:calc(100% - 110px)}#kbar div{overflow:hidden}#kbar b,#kbar small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#kbar small{color:var(--dim);font-size:13px}#kbar button{flex:none}
+#bolF{display:flex;gap:8px}#bolF input{flex:1;min-width:0}#bolM{min-height:20px;margin:8px 0;color:var(--acc)}#bolL{list-style:none;margin:0;padding:0}#bolL li{display:flex;border-top:1px solid var(--line)}#bolL li button:first-child{flex:1;text-align:left}
+#vdlg{width:min(860px,95vw);padding-bottom:0}.vac{margin:0;color:var(--dim)}#vM{margin:4px 0;min-height:20px;color:var(--acc)}#vL{list-style:none;margin:0;padding:0}#vL li{display:flex;align-items:center;gap:10px;padding:3px 8px;border-top:1px solid var(--line)}#vL li.sec{background:var(--hit)}#vL li>b{width:20px;text-align:right;color:var(--dim)}#vL .orta{flex:1;min-width:0}#vL .bos,#vL .dg button{min-height:32px;height:32px}#vL .orta input{width:100%;min-height:26px;height:26px;padding:2px 6px;font-weight:600}#vL small{display:block;color:var(--dim);padding-left:6px}#vL .acl{display:flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer}#vL .dg{display:flex;gap:4px;flex:none}#vL .dg button:not(.go),#vL .bos{border:1px solid var(--line)}#vL .bos{color:var(--dim)}#vL .emin{border-color:var(--down)!important;color:var(--down)}#vdlg>.alt{position:sticky;bottom:0;background:var(--side);padding:10px 0;border-top:1px solid var(--line)}
+#gdlg{width:min(900px,95vw);padding-top:0;padding-bottom:0}.gdu{position:sticky;top:0;z-index:2;background:inherit;display:flex;align-items:center;gap:12px;padding:14px 0 10px;border-bottom:1px solid var(--line)}#gdlg{background:var(--side)}.gdu h2{margin:0}.gdu input{flex:1;min-width:0;margin:0!important}#gdX{flex:none;border:1px solid var(--line)}#gdlg>.alt{position:sticky;bottom:0;background:var(--side);padding:8px 0;border-top:1px solid var(--line)}#gdL{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}#gdL li{border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}.kart{display:grid;gap:2px;align-content:start;text-align:left;padding:0 0 8px;border-radius:0;flex:1}.kart img{width:100%;aspect-ratio:9/5;object-fit:cover;background:var(--bg);margin-bottom:6px}.kart>:not(img){padding:0 12px;overflow-wrap:anywhere}.kart small{color:var(--dim);font-size:13px}.kart .not{font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.alt{display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap}#gdL .alt{border-top:1px solid var(--line)}#kdlg .f{display:block;margin-bottom:10px}#kdlg .f small{display:block;color:var(--dim);font-size:13px;margin-bottom:4px}#kdlg textarea,#gdAra{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 9px;width:100%;resize:vertical}
+body.pane :is(.marka,#bVar,#bKur,#izl,#bIzl,aside,#bKay,#bGrf,#bBar,#px,#chg,#lay,#bAl,#bImp,#bTheme,#bPng,#bKalem){display:none!important}body.pane header{padding:2px 8px;gap:0 8px}body.pane :is(h1,#px){font-size:15px}body.pane header :is(button,select){min-height:30px;height:30px;padding:0 6px;font-size:13px}body.pane :is(#t-alarm){display:none}body.pane #tools{display:flex;align-items:center;justify-content:flex-start;padding:2px;flex-direction:column;border-top:0;border-right:1px solid var(--line)}body.pane #tools hr{width:24px;height:0;border:0;border-top:1px solid var(--line);margin:2px 0}body.pane #tools button{width:36px;height:32px;flex:none}body.pane #tools input{width:32px;height:28px;flex:none}body.pane header{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}body.pane header>*{flex:none}body.pane .end{margin-left:0;flex-wrap:nowrap}body.pane #tfs{overflow:visible}body.pane #div{max-width:92px}body.pane header #tfs button{padding:0 4px}
+</style>
+</head>
+<body>
+<div id="kodE" hidden><form id="kodF"><p class="marka">OKTAY <b>TEKNİK ANALİZ</b></p><h2>Kullanım kodun</h2><input type="text" id="kodI" placeholder="ABCDE-12345" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Kullanım kodu"><p id="kodM" role="status"></p><button class="go">Başla</button><p class="kn">Kod bir kere sorulur, ilk girişten itibaren 1 yıl geçerlidir. En fazla 2 cihazda kullanılır. Kodun ve bu cihaza verilen rastgele numara kontrol için gönderilir.</p><p class="kn">Eğitim amaçlıdır, yatırım tavsiyesi değildir. Fiyatlar gecikmeli ya da hatalı olabilir.</p></form></div>
+<header>
+  <span class="marka">OKTAY <b>TEKNİK ANALİZ</b></span>  <h1 id="sym"></h1><span id="px"></span><span id="chg"></span>
+  <select id="div" aria-label="Grafikteki varlığı şuna böl" title="Grafikteki varlığı şuna böl"></select><button id="bAdd" hidden>Listeye ekle</button>
+  <div id="tfs" role="group" aria-label="Zaman dilimi"></div>
+  <div class="end">
+    <button id="bIzl" aria-pressed="false" title="Seçtiğin varlıkların büyük fiyat tablosu">İzleme</button><select id="lay" aria-label="Ekran düzeni"><option value="1">1 grafik</option><option value="2">2 grafik</option><option value="4">4 grafik</option></select>
+    <button id="bKalem" aria-pressed="false" title="Basılı tutup serbestçe çiz">✎ Kalem</button><button id="bAl">Alarm</button>
+    <button id="bInd">İndikatörler</button>
+    <button id="bLog" aria-pressed="false">Log</button>
+    <button id="bFit">Sığdır</button>
+    <button id="bImp">Veri yükle</button>
+    <button id="bVar" title="10 varsayılan grafik, açılış grafiğini seç">Varsayılan</button>
+    <button id="bKay">Kaydet</button>
+    <button id="bGrf">Grafiklerim</button>
+    <button id="bPng">Görüntü kaydet</button>
+    <button id="bBar">Çubuk</button>
+    <button id="bTheme">Görünüm</button>
+    <button id="bYen" hidden title="Sayfayı yeniler, son sürümü getirir">Yenile</button>
+    <button id="bKur" hidden title="Masaüstüne simge koyar, kendi penceresinde açılır">Masaüstüne kur</button>
+  </div>
+</header>
+<nav id="tools" aria-label="Çizim araçları"></nav>
+<main><div id="uyan" role="status" hidden></div><div id="yb" hidden><span id="ybM" role="status"></span><button id="ybV">Baştaki sıra</button><button class="go" id="ybK">Kilitle</button></div><div id="yeniS" role="status" hidden><span>Yeni sürüm hazır.</span><button class="go" id="ysG">Güncelle</button><button id="ysK">Sonra</button></div><section id="izl" hidden aria-label="İzleme sayfası">
+  <div class="izu"><h2>İzleme</h2><form id="izF"><input type="text" id="izI" list="oner" placeholder="Eklemek istediğini yaz: ISCTR THYAO ONS USDTRY ARCLK/USDTRY" aria-label="İzlemeye eklenecek kodlar" autocomplete="off"><button class="go">Ekle</button></form><span id="izS"></span><button id="izK">Grafiğe dön</button></div>
+  <div id="izM" role="status"></div>
+  <div class="izg"><table id="izTab"><thead><tr><th data-k="ad"><button>Varlık</button></th><th data-k="p"><button>Son</button></th><th data-k="d"><button>Değişim</button></th><th data-k="o"><button>Açılış</button></th><th data-k="h"><button>Yüksek</button></th><th data-k="l"><button>Düşük</button></th><th>Gün aralığı</th><th data-k="v"><button>Hacim</button></th><th></th></tr></thead><tbody id="izT"></tbody></table>
+  <div id="izBos" hidden><p>İzleme sayfan boş. Üstteki kutuya kod yaz ya da sağdaki BIST sekmesinden yanındaki + işaretine bas.</p><button id="izL">Listemdekileri ekle</button><button id="izX">BIST örnekleri ekle</button></div></div>
+  <p class="izn"><span id="izZ"></span> Satırı tutup sürükleyerek sıralayabilirsin. BIST fiyatları gecikmelidir, ABD hisseleri yaklaşık yarım dakika geriden gelebilir.</p></section><div id="kbar" hidden><div><b id="kbAd"></b><small id="kbNot"></small></div><button id="kbGun">Güncelle</button><button id="kbKapat">Kayıttan çık</button></div><div id="grid" hidden></div><canvas id="c"></canvas><div id="msg" hidden></div><div id="tip" hidden></div><button id="gzb" hidden>Yakınlaştırmayı iptal et</button><div id="selbar" hidden><button id="sbDel">Sil</button><button id="sbExt">Uzat</button><button id="sbNot">Düzelt</button><button id="sbCopy">Kopyala</button></div></main>
+<aside aria-label="İzleme listesi">
+  <div id="sek" role="tablist"><button id="sIz" role="tab" aria-selected="true">Listem</button><button id="sBi" role="tab" aria-selected="false">BIST</button></div>
+  <div id="blk"><input type="text" id="blA" placeholder="Hisse kodu ya da adı ara" aria-label="BIST hissesi ara" autocomplete="off"><small id="blM" role="status"></small></div>
+  <ul id="bl"></ul>
+  <ul id="wl"></ul>
+  <div id="gram"><span><b>Gram altın</b><small>ons ve kurdan hesap</small></span><b id="gramv">–</b></div>
+  <form class="add" id="addf"><input type="text" id="addi" list="oner" placeholder="AAPL, THYAO, SOL" aria-label="ABD ya da BIST hissesi, kripto, faiz ya da oran ekle" autocomplete="off" maxlength="31"><button>Ekle</button></form>
+  <datalist id="oner"></datalist><div id="addmsg" role="status"></div>
+  <p class="note"><span id="srcn"></span> Altın ve gümüş vadeli kontrat fiyatıdır: günlük ve üstünde COMEX, gün içinde USDT kontratı. İkisi ve spot ons arasında küçük farklar olur. Eğitim amaçlıdır, yatırım tavsiyesi değildir.</p>
+</aside>
+<dialog id="dlg"><h2>İndikatörler</h2><form method="dialog"><div id="inds"></div><p style="text-align:right;margin:12px 0 0"><button class="go">Tamam</button></p></form></dialog>
+<dialog id="tdlg"><h2>Not</h2><form method="dialog"><input type="text" id="tdT" maxlength="80" aria-label="Not metni" autocomplete="off"><p style="text-align:right;margin:12px 0 0"><button value="" type="button" onclick="this.closest('dialog').close()">Vazgeç</button> <button class="go" value="tamam">Tamam</button></p></form></dialog>
+<dialog id="adlg"><h2>Fiyat alarmı</h2><form id="alf"><label class="f"><small>Varlık</small><select id="alS"></select></label><label class="f"><small>Fiyat bu seviyeye gelince haber ver</small><input type="text" id="alP" inputmode="decimal" autocomplete="off"></label><button class="go">Alarm kur</button></form><p id="alM" role="status"></p><ul id="alL"></ul><p>Alarm yalnızca bu sayfa açıkken çalışır. Sekme arka plandayken bir dakika kadar gecikebilir.</p><form method="dialog" style="text-align:right"><button>Kapat</button></form></dialog>
+<dialog id="gdlg"><div class="gdu"><h2>Grafiklerim</h2><input type="search" id="gdAra" placeholder="Ad, not ya da varlık ara" aria-label="Kayıtlarda ara"><button id="gdX" title="Kapat (Esc)">✕ Kapat</button></div><p id="gdM" role="status"></p><ul id="gdL"></ul><div class="alt"><button id="gdYed">Yedek indir</button><button id="gdYuk">Yedek yükle</button><input type="file" id="gdF" accept=".json,application/json" hidden><button class="go" id="gdKap">Kapat</button></div></dialog>
+<dialog id="vdlg"><h2>Varsayılanlar</h2><p class="vac">“Açılışta” işaretli olan, uygulamayı her açtığında gelir.</p><p id="vM" role="status"></p><ol id="vL"></ol><div class="alt"><button id="vYok">Açılışta son grafiğim gelsin</button><button class="go" id="vKap">Kapat</button></div></dialog>
+<dialog id="bdlg"><h2>Bölenler</h2><form id="bolF"><input type="text" id="bolI" placeholder="Kod yaz: USDTRY" aria-label="Bölen kodu" autocomplete="off" maxlength="20"><button class="go">Ekle</button></form><p id="bolM" role="status"></p><ul id="bolL"></ul><div class="alt"><button id="bolK">Kapat</button></div></dialog>
+<dialog id="kdlg"><h2 id="kdB">Grafiği kaydet</h2><form id="kdF"><label class="f"><small>Ad</small><input type="text" id="kdAd" maxlength="80" autocomplete="off"></label><label class="f"><small>Not (isteğe bağlı)</small><textarea id="kdNot" rows="3" maxlength="500"></textarea></label><p id="kdM" role="status"></p><div class="alt"><button type="button" id="kdVaz">Vazgeç</button><button class="go">Kaydet</button></div></form></dialog>
+<div id="menu" role="menu" hidden></div>
+<div id="toast" role="alert" hidden></div>
+<dialog id="idlg"><h2>Geçmiş veri yükle</h2><p>Fiyat dosyanı seç (Date, Time, Open, High, Low, Close). Saatler Türkiye saati sayılır. Dosya yalnızca bu tarayıcıda saklanır. “Önce bu dosya” işaretliyken gün içi grafik, dosyanın kapsadığı tarihlerde onun mumlarını gösterir.</p><label class="f"><small>Hangi varlığın verisi?</small><select id="impS"></select></label><label class="f"><small>Dosya</small><input type="file" id="impF" accept=".txt,.csv,.tsv,text/plain,text/csv"></label><p id="impM" role="status"></p><ul id="impL"></ul><form method="dialog" style="text-align:right"><button class="go">Kapat</button></form></dialog>
+<script src="bist.js"></script><script src="app.js"></script>
+</body>
+</html>
