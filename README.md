@@ -6,11 +6,27 @@ Eğitim alanlar için grafik programı. Herkes kendi ücretsiz Render hesabına 
 
 ## Kurulum
 
-1. Yukarıdaki düğmeye bas.
-2. Render hesabın yoksa ücretsiz aç ve e-postanı onayla.
-3. Açılan sayfada **Blueprint Name** kutusuna bir ad yaz ve **Deploy Blueprint** düğmesine bas.
-4. Kurulum bitince `https://...onrender.com` ile biten adresine gir.
-5. Kullanım kodunu yaz. Kod bir kere sorulur ve ilk girişten itibaren 1 yıl geçerlidir. En fazla 2 cihazda kullanılır.
+**1.** Yukarıdaki **Deploy to Render** düğmesine bas. Render hesabın yoksa ücretsiz aç, e-postana gelen bağlantıyla onayla ve bu sayfadaki düğmeye tekrar bas.
+
+**2.** **Blueprint Name** kutusuna bir ad yaz, örneğin `grafik`. Diğer kutulara dokunma.
+
+![Blueprint Name kutusu](resim/1-ad.jpg)
+
+**3.** Aşağı in ve **Deploy Blueprint** düğmesine bas.
+
+![Deploy Blueprint düğmesi](resim/2-kur.jpg)
+
+**4.** Çıkan satırdaki **teknik-analiz** yazısına bas. Bir iki dakika içinde **Live** yazar. Altındaki `onrender.com` ile biten adres senin programındır, onu kaydet. Senin adresin resimdekinden farklı olur.
+
+![Live yazısı ve program adresi](resim/3-adres.jpg)
+
+**5.** Adresi aç, sana verilen kullanım kodunu yaz ve **Başla** düğmesine bas. Kod bir kere sorulur, ilk girişten itibaren 1 yıl geçerlidir. En fazla 2 cihazda kullanılır.
+
+![Kod ekranı](resim/4-kod.jpg)
+
+**6.** Program açılır. Listene hisse, kripto, altın ya da döviz ekleyebilirsin.
+
+![Program](resim/5-program.jpg)
 
 ## Masaüstüne ekleme
 
