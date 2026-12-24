@@ -95,7 +95,10 @@ function parseFile(txt){const L=txt.replace(/^\uFEFF/,'').split(/\r?\n/).filter(
   const N={};b.forEach((x,i)=>{if(i){const d=x.t-b[i-1].t;N[d]=(N[d]||0)+1}});const step=+Object.entries(N).sort((a,b)=>b[1]-a[1])[0][0];if(tek&&step>=DAY*.9)for(const x of b)x.t=Math.floor((x.t+72e5)/DAY)*DAY; /* günlük mum açılış saatini taşır, tarihe çevrilir */return{b,step:Math.round(step/DAY)?Math.round(step/DAY)*DAY:step}}
 
 /* ---------- durum ---------- */
-let watch=store.get('watch',['BTCUSDT']),S=store.get('sym','BTCUSDT').split('/')[0],ti=store.get('tf',5),log=store.get('log',false);
+/* hazır liste: Bitcoin, Ethereum ve ABD hisseleri. Listesini kendi düzenlemiş olanınkine dokunulmaz */
+const LISTE=['BTCUSDT','ETHUSDT',...['AAPL','MSFT','NVDA','AMZN','GOOGL','META','TSLA','AVGO','NFLX','AMD','PLTR','COIN','JPM','KO'].map(k=>k+'.US')];
+if(!store.get('lisv')){if(store.get('watch',['BTCUSDT']).join()==='BTCUSDT')store.set('watch',LISTE);store.set('lisv',1)}
+let watch=store.get('watch',LISTE),S=store.get('sym','BTCUSDT').split('/')[0],ti=store.get('tf',5),log=store.get('log',false);
 if(!PANE&&!watch.includes(S)&&!isY(S)&&!/^[A-Z0-9]{2,20}USDT$/.test(S))S=watch[0]||'BTCUSDT'; /* listede olmasa da son bakılan varlık kalır */
 /* varsayılan grafik: uygulama yeni açıldığında kurulur, yenilemede bakılan grafik kalır */
 const VSAY=10,varsOku=()=>{const L=store.get('vars',[]);return Array.from({length:VSAY},(_,i)=>L?.[i]?.s?L[i]:null)};
@@ -157,7 +160,7 @@ async function poll(){const g=gen;if(bars.length&&!document.hidden&&!multi){try{
 let live=true;
 async function more(){if(older||noMore||!bars.length)return;older=true;const g=gen;try{const r=(await call(S,'k',TF[ti],1000,bars[0].t-1)).filter(b=>b.t<bars[0].t);if(g!==gen)return;if(sid(S)!==chartSrc){load();return}if(!r.length)noMore=true;else{bars=r.concat(bars);V.r+=r.length;calc();draw()}}catch{noMore=true}finally{if(g===gen)older=false}}
 const live1=()=>alarms.filter(a=>!a.f).map(a=>a.s),ratios=()=>{for(const s of[...watch,S,...live1()])if(s.includes('/')){const[a,b]=qkeys(s).map(l=>quotes[l]);if(a&&b)quotes[s]=divq(a,b)}};
-async function ticks(){const L=PANE?(document.hidden?[]:[S]):document.hidden?live1():[...watch,S,...live1(),'USDTTRY','XAUUSDT'];if(L.length){const seen=new Set;await Promise.all([...new Set(L.flatMap(qkeys))].map(async s=>{try{quotes[s]=await one(s,'q');seen.add(s)}catch{}}));ratios();if(!PANE)checkAlarms(seen);list()}setTimeout(ticks,5000)}
+async function ticks(){const L=PANE?(document.hidden?[]:[S]):document.hidden?live1():[...watch,S,...live1()];if(L.length){const seen=new Set;await Promise.all([...new Set(L.flatMap(qkeys))].map(async s=>{try{quotes[s]=await one(s,'q');seen.add(s)}catch{}}));ratios();if(!PANE)checkAlarms(seen);list()}setTimeout(ticks,5000)}
 /* ---------- biçim ---------- */
 const dec=p=>{p=Math.abs(p);return p>=20?2:p>=1?3:p>=.01?5:8};
 const fmt=(p,d=dec(p))=>p.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
